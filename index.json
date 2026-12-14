@@ -266,6 +266,12 @@
                             "name": "MAIN",
                             "url": "https://pegasystems.github.io/pega-dev-components/assets/components/ai-authoring-rules/1.8.0/genai-1.8.0-bundle-24.2.0.jar?download="
                         }
+                    ],
+                    "releaseNotes": [
+                        {
+                            "name": "RELEASE_NOTES",
+                            "url": "https://pegasystems.github.io/pega-dev-components/assets/components/ai-authoring-rules/1.8.0/release-notes-24.2.0.json"
+                        }
                     ]
                 },
                 {
@@ -276,6 +282,12 @@
                         {
                             "name": "MAIN",
                             "url": "https://pegasystems.github.io/pega-dev-components/assets/components/ai-authoring-rules/1.8.0/genai-1.8.0-bundle-25.1.0.jar?download="
+                        }
+                    ],
+                    "releaseNotes": [
+                        {
+                            "name": "RELEASE_NOTES",
+                            "url": "https://pegasystems.github.io/pega-dev-components/assets/components/ai-authoring-rules/1.8.0/release-notes-25.1.0.json"
                         }
                     ]
                 },
@@ -288,6 +300,12 @@
                             "name": "MAIN",
                             "url": "https://pegasystems.github.io/pega-dev-components/assets/components/ai-authoring-rules/1.8.0/genai-1.8.0-bundle-26.1.0.jar?download="
                         }
+                    ],
+                    "releaseNotes": [
+                        {
+                            "name": "RELEASE_NOTES",
+                            "url": "https://pegasystems.github.io/pega-dev-components/assets/components/ai-authoring-rules/1.8.0/release-notes-26.1.0.json"
+                        }
                     ]
                 },
                 {
@@ -298,6 +316,12 @@
                         {
                             "name": "MAIN",
                             "url": "https://pegasystems.github.io/pega-dev-components/assets/components/ai-authoring-rules/1.8.0/genai-1.8.0-bundle-26.1.1.jar?download="
+                        }
+                    ],
+                    "releaseNotes": [
+                        {
+                            "name": "RELEASE_NOTES",
+                            "url": "https://pegasystems.github.io/pega-dev-components/assets/components/ai-authoring-rules/1.8.0/release-notes-26.1.1.json"
                         }
                     ]
                 },
@@ -310,6 +334,12 @@
                             "name": "MAIN",
                             "url": "https://pegasystems.github.io/pega-dev-components/assets/components/ai-authoring-rules/1.8.0/genai-1.8.0-bundle-26.1.2.jar?download="
                         }
+                    ],
+                    "releaseNotes": [
+                        {
+                            "name": "RELEASE_NOTES",
+                            "url": "https://pegasystems.github.io/pega-dev-components/assets/components/ai-authoring-rules/1.8.0/release-notes-26.1.2.json"
+                        }
                     ]
                 },
                 {
@@ -320,6 +350,12 @@
                         {
                             "name": "MAIN",
                             "url": "https://pegasystems.github.io/pega-dev-components/assets/components/ai-authoring-rules/1.8.0/genai-1.8.0-bundle-27.1.0.jar?download="
+                        }
+                    ],
+                    "releaseNotes": [
+                        {
+                            "name": "RELEASE_NOTES",
+                            "url": "https://pegasystems.github.io/pega-dev-components/assets/components/ai-authoring-rules/1.8.0/release-notes-27.1.0.json"
                         }
                     ]
                 }
