@@ -7,12 +7,12 @@
             "versions": [
                 {
                     "platformVersion": "23.1.0",
-                    "latestVersion": "0.2.22",
-                    "updateDate": "2026-10-23",
+                    "latestVersion": "0.2.23",
+                    "updateDate": "2026-11-04",
                     "binaries": [
                         {
                             "name": "MAIN",
-                            "url": "https://pegasystems.github.io/pega-dev-components/assets/components/platform-blueprint-component/0.2.22/blueprint-0.2.22-bundle.jar?download="
+                            "url": "https://pegasystems.github.io/pega-dev-components/assets/components/platform-blueprint-component/0.2.23/blueprint-0.2.23-bundle.jar?download="
                         }
                     ],
                     "documentation": [
@@ -24,7 +24,7 @@
                     "subpackages": [
                         {
                             "package": "cs-blueprint-component",
-                            "version": "0.0.1",
+                            "version": "0.0.2",
                             "prerequisites": [
                                 {
                                     "type": "application",
@@ -40,7 +40,7 @@
                             "binaries": [
                                 {
                                     "name": "MAIN",
-                                    "url": "https://pegasystems.github.io/pega-dev-components/assets/components/cs-blueprint-component/0.0.1/PegaCS-Constellation-Comp-Blueprint_16092026.jar?download="
+                                    "url": "https://pegasystems.github.io/pega-dev-components/assets/components/platform-blueprint-component/cs-blueprint-component/0.0.2/cs-blueprint-0.0.2.jar?download="
                                 }
                             ]
                         }
@@ -48,12 +48,12 @@
                 },
                 {
                     "platformVersion": "24.1.0",
-                    "latestVersion": "0.2.22",
-                    "updateDate": "2026-10-23",
+                    "latestVersion": "0.2.23",
+                    "updateDate": "2026-11-04",
                     "binaries": [
                         {
                             "name": "MAIN",
-                            "url": "https://pegasystems.github.io/pega-dev-components/assets/components/platform-blueprint-component/0.2.22/blueprint-0.2.22-bundle.jar?download="
+                            "url": "https://pegasystems.github.io/pega-dev-components/assets/components/platform-blueprint-component/0.2.23/blueprint-0.2.23-bundle.jar?download="
                         }
                     ],
                     "documentation": [
@@ -65,7 +65,7 @@
                     "subpackages": [
                         {
                             "package": "cs-blueprint-component",
-                            "version": "0.0.1",
+                            "version": "0.0.2",
                             "prerequisites": [
                                 {
                                     "type": "application",
@@ -81,7 +81,7 @@
                             "binaries": [
                                 {
                                     "name": "MAIN",
-                                    "url": "https://pegasystems.github.io/pega-dev-components/assets/components/cs-blueprint-component/0.0.1/PegaCS-Constellation-Comp-Blueprint_16092026.jar?download="
+                                    "url": "https://pegasystems.github.io/pega-dev-components/assets/components/platform-blueprint-component/cs-blueprint-component/0.0.2/cs-blueprint-0.0.2.jar?download="
                                 }
                             ]
                         }
@@ -89,12 +89,12 @@
                 },
                 {
                     "platformVersion": "24.2.0",
-                    "latestVersion": "0.2.22",
-                    "updateDate": "2026-10-23",
+                    "latestVersion": "0.2.23",
+                    "updateDate": "2026-11-04",
                     "binaries": [
                         {
                             "name": "MAIN",
-                            "url": "https://pegasystems.github.io/pega-dev-components/assets/components/platform-blueprint-component/0.2.22/blueprint-0.2.22-bundle.jar?download="
+                            "url": "https://pegasystems.github.io/pega-dev-components/assets/components/platform-blueprint-component/0.2.23/blueprint-0.2.23-bundle.jar?download="
                         }
                     ],
                     "documentation": [
@@ -106,7 +106,7 @@
                     "subpackages": [
                         {
                             "package": "cs-blueprint-component",
-                            "version": "0.0.1",
+                            "version": "0.0.2",
                             "prerequisites": [
                                 {
                                     "type": "application",
@@ -122,7 +122,7 @@
                             "binaries": [
                                 {
                                     "name": "MAIN",
-                                    "url": "https://pegasystems.github.io/pega-dev-components/assets/components/cs-blueprint-component/0.0.1/PegaCS-Constellation-Comp-Blueprint_16092026.jar?download="
+                                    "url": "https://pegasystems.github.io/pega-dev-components/assets/components/platform-blueprint-component/cs-blueprint-component/0.0.2/cs-blueprint-0.0.2.jar?download="
                                 }
                             ]
                         }
@@ -130,12 +130,12 @@
                 },
                 {
                     "platformVersion": "25.1.0",
-                    "latestVersion": "0.2.22",
-                    "updateDate": "2026-10-23",
+                    "latestVersion": "0.2.23",
+                    "updateDate": "2026-11-04",
                     "binaries": [
                         {
                             "name": "MAIN",
-                            "url": "https://pegasystems.github.io/pega-dev-components/assets/components/platform-blueprint-component/0.2.22/blueprint-0.2.22-bundle-jakarta.jar?download="
+                            "url": "https://pegasystems.github.io/pega-dev-components/assets/components/platform-blueprint-component/0.2.23/blueprint-0.2.23-bundle-jakarta.jar?download="
                         }
                     ],
                     "documentation": [
@@ -147,7 +147,7 @@
                     "subpackages": [
                         {
                             "package": "cs-blueprint-component",
-                            "version": "0.0.1",
+                            "version": "0.0.2",
                             "prerequisites": [
                                 {
                                     "type": "application",
@@ -163,7 +163,7 @@
                             "binaries": [
                                 {
                                     "name": "MAIN",
-                                    "url": "https://pegasystems.github.io/pega-dev-components/assets/components/cs-blueprint-component/0.0.1/PegaCS-Constellation-Comp-Blueprint_16092026.jar?download="
+                                    "url": "https://pegasystems.github.io/pega-dev-components/assets/components/platform-blueprint-component/cs-blueprint-component/0.0.2/cs-blueprint-0.0.2.jar?download="
                                 }
                             ]
                         }
@@ -171,12 +171,12 @@
                 },
                 {
                     "platformVersion": "26.1.0",
-                    "latestVersion": "0.2.22",
-                    "updateDate": "2026-10-23",
+                    "latestVersion": "0.2.23",
+                    "updateDate": "2026-11-04",
                     "binaries": [
                         {
                             "name": "MAIN",
-                            "url": "https://pegasystems.github.io/pega-dev-components/assets/components/platform-blueprint-component/0.2.22/blueprint-0.2.22-bundle-jakarta.jar?download="
+                            "url": "https://pegasystems.github.io/pega-dev-components/assets/components/platform-blueprint-component/0.2.23/blueprint-0.2.23-bundle-jakarta.jar?download="
                         }
                     ],
                     "documentation": [
@@ -188,7 +188,7 @@
                     "subpackages": [
                         {
                             "package": "cs-blueprint-component",
-                            "version": "0.0.1",
+                            "version": "0.0.2",
                             "prerequisites": [
                                 {
                                     "type": "application",
@@ -204,7 +204,7 @@
                             "binaries": [
                                 {
                                     "name": "MAIN",
-                                    "url": "https://pegasystems.github.io/pega-dev-components/assets/components/cs-blueprint-component/0.0.1/PegaCS-Constellation-Comp-Blueprint_16092026.jar?download="
+                                    "url": "https://pegasystems.github.io/pega-dev-components/assets/components/platform-blueprint-component/cs-blueprint-component/0.0.2/cs-blueprint-0.0.2.jar?download="
                                 }
                             ]
                         }
@@ -229,7 +229,7 @@
                     "subpackages": [
                         {
                             "package": "cs-blueprint-component",
-                            "version": "0.0.1",
+                            "version": "0.0.2",
                             "prerequisites": [
                                 {
                                     "type": "application",
@@ -245,7 +245,7 @@
                             "binaries": [
                                 {
                                     "name": "MAIN",
-                                    "url": "https://pegasystems.github.io/pega-dev-components/assets/components/cs-blueprint-component/0.0.1/PegaCS-Constellation-Comp-Blueprint_16092026.jar?download="
+                                    "url": "https://pegasystems.github.io/pega-dev-components/assets/components/platform-blueprint-component/cs-blueprint-component/0.0.2/cs-blueprint-0.0.2.jar?download="
                                 }
                             ]
                         }
@@ -259,67 +259,67 @@
             "versions": [
                 {
                     "platformVersion": "24.2.0",
-                    "latestVersion": "1.6.3",
-                    "updateDate": "2026-11-03",
+                    "latestVersion": "1.8.0",
+                    "updateDate": "2026-11-19",
                     "binaries": [
                         {
                             "name": "MAIN",
-                            "url": "https://pegasystems.github.io/pega-dev-components/assets/components/ai-authoring-rules/1.6.3/genai-1.6.3-bundle-24.2.0.jar?download="
+                            "url": "https://pegasystems.github.io/pega-dev-components/assets/components/ai-authoring-rules/1.8.0/genai-1.8.0-bundle-24.2.0.jar?download="
                         }
                     ]
                 },
                 {
                     "platformVersion": "25.1.0",
-                    "latestVersion": "1.6.3",
-                    "updateDate": "2026-11-03",
+                    "latestVersion": "1.8.0",
+                    "updateDate": "2026-11-19",
                     "binaries": [
                         {
                             "name": "MAIN",
-                            "url": "https://pegasystems.github.io/pega-dev-components/assets/components/ai-authoring-rules/1.6.3/genai-1.6.3-bundle-25.1.0.jar?download="
+                            "url": "https://pegasystems.github.io/pega-dev-components/assets/components/ai-authoring-rules/1.8.0/genai-1.8.0-bundle-25.1.0.jar?download="
                         }
                     ]
                 },
                 {
                     "platformVersion": "26.1.0",
-                    "latestVersion": "1.6.3",
-                    "updateDate": "2026-11-03",
+                    "latestVersion": "1.8.0",
+                    "updateDate": "2026-11-19",
                     "binaries": [
                         {
                             "name": "MAIN",
-                            "url": "https://pegasystems.github.io/pega-dev-components/assets/components/ai-authoring-rules/1.6.3/genai-1.6.3-bundle-26.1.0.jar?download="
+                            "url": "https://pegasystems.github.io/pega-dev-components/assets/components/ai-authoring-rules/1.8.0/genai-1.8.0-bundle-26.1.0.jar?download="
                         }
                     ]
                 },
                 {
                     "platformVersion": "26.1.1",
-                    "latestVersion": "1.6.3",
-                    "updateDate": "2026-11-03",
+                    "latestVersion": "1.8.0",
+                    "updateDate": "2026-11-19",
                     "binaries": [
                         {
                             "name": "MAIN",
-                            "url": "https://pegasystems.github.io/pega-dev-components/assets/components/ai-authoring-rules/1.6.3/genai-1.6.3-bundle-26.1.1.jar?download="
+                            "url": "https://pegasystems.github.io/pega-dev-components/assets/components/ai-authoring-rules/1.8.0/genai-1.8.0-bundle-26.1.1.jar?download="
                         }
                     ]
                 },
                 {
                     "platformVersion": "26.1.2",
-                    "latestVersion": "1.6.3",
-                    "updateDate": "2026-11-03",
+                    "latestVersion": "1.8.0",
+                    "updateDate": "2026-11-19",
                     "binaries": [
                         {
                             "name": "MAIN",
-                            "url": "https://pegasystems.github.io/pega-dev-components/assets/components/ai-authoring-rules/1.6.3/genai-1.6.3-bundle-26.1.2.jar?download="
+                            "url": "https://pegasystems.github.io/pega-dev-components/assets/components/ai-authoring-rules/1.8.0/genai-1.8.0-bundle-26.1.2.jar?download="
                         }
                     ]
                 },
                 {
                     "platformVersion": "27.1.0",
-                    "latestVersion": "1.6.3",
-                    "updateDate": "2026-11-03",
+                    "latestVersion": "1.8.0",
+                    "updateDate": "2026-11-19",
                     "binaries": [
                         {
                             "name": "MAIN",
-                            "url": "https://pegasystems.github.io/pega-dev-components/assets/components/ai-authoring-rules/1.6.3/genai-1.6.3-bundle-27.1.0.jar?download="
+                            "url": "https://pegasystems.github.io/pega-dev-components/assets/components/ai-authoring-rules/1.8.0/genai-1.8.0-bundle-27.1.0.jar?download="
                         }
                     ]
                 }
