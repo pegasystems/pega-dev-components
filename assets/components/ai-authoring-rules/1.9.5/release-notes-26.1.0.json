@@ -6,7 +6,7 @@
   "changes": [
     {
       "type": "feature",
-      "description": "AI Assistant now uses predefined workflow-based authoring guidance for consistent, predictable Rule creation. Available workflows cover Authentication Profiles (OAuth 2.0, Basic, AWS S3, and Microsoft Azure), Job Schedulers, OAuth Client Registrations using the client credentials grant, Access Role Name, Access Role to Object, Privilege, Email Accounts (Pega Platform 26.1.0 and later), and DocAI Connect Rules (Pega Platform 26.1.1 and later). Workflow-based authoring requires HFIX-D5116 on Pega Platform 26.1.0 and HFIX-D5115 on 26.1.1."
+      "description": "AI Assistant now uses predefined workflow-based guidance for consistent Rule creation, including Authentication Profiles, Job Schedulers, OAuth Client Registrations, Access Role Name, Access Role to Object, Privilege, and Email Accounts. Requires HFIX-D5116."
     },
     {
       "type": "feature",

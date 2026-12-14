@@ -270,7 +270,7 @@
                     "releaseNotes": [
                         {
                             "name": "RELEASE_NOTES",
-                            "url": "https://pegasystems.github.io/pega-dev-components/assets/components/ai-authoring-rules/1.8.0/release-notes-24.2.0.json"
+                            "url": "https://pegasystems.github.io/pega-dev-components/assets/components/ai-authoring-rules/1.9.5/release-notes-24.2.0.json"
                         }
                     ]
                 },
@@ -287,7 +287,7 @@
                     "releaseNotes": [
                         {
                             "name": "RELEASE_NOTES",
-                            "url": "https://pegasystems.github.io/pega-dev-components/assets/components/ai-authoring-rules/1.8.0/release-notes-25.1.0.json"
+                            "url": "https://pegasystems.github.io/pega-dev-components/assets/components/ai-authoring-rules/1.9.5/release-notes-25.1.0.json"
                         }
                     ]
                 },
@@ -304,7 +304,7 @@
                     "releaseNotes": [
                         {
                             "name": "RELEASE_NOTES",
-                            "url": "https://pegasystems.github.io/pega-dev-components/assets/components/ai-authoring-rules/1.8.0/release-notes-26.1.0.json"
+                            "url": "https://pegasystems.github.io/pega-dev-components/assets/components/ai-authoring-rules/1.9.5/release-notes-26.1.0.json"
                         }
                     ]
                 },
@@ -321,7 +321,7 @@
                     "releaseNotes": [
                         {
                             "name": "RELEASE_NOTES",
-                            "url": "https://pegasystems.github.io/pega-dev-components/assets/components/ai-authoring-rules/1.8.0/release-notes-26.1.1.json"
+                            "url": "https://pegasystems.github.io/pega-dev-components/assets/components/ai-authoring-rules/1.9.5/release-notes-26.1.1.json"
                         }
                     ]
                 },
@@ -338,7 +338,7 @@
                     "releaseNotes": [
                         {
                             "name": "RELEASE_NOTES",
-                            "url": "https://pegasystems.github.io/pega-dev-components/assets/components/ai-authoring-rules/1.8.0/release-notes-26.1.2.json"
+                            "url": "https://pegasystems.github.io/pega-dev-components/assets/components/ai-authoring-rules/1.9.5/release-notes-26.1.2.json"
                         }
                     ]
                 },
@@ -355,7 +355,7 @@
                     "releaseNotes": [
                         {
                             "name": "RELEASE_NOTES",
-                            "url": "https://pegasystems.github.io/pega-dev-components/assets/components/ai-authoring-rules/1.8.0/release-notes-27.1.0.json"
+                            "url": "https://pegasystems.github.io/pega-dev-components/assets/components/ai-authoring-rules/1.9.5/release-notes-27.1.0.json"
                         }
                     ]
                 }
