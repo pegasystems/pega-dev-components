@@ -16,15 +16,17 @@ Examples:
     python3 scripts/verify_catalog.py http://localhost:9000
 """
 
+import http.client
 import json
 import os
-import urllib.request
-import urllib.error
-from urllib.parse import urlparse
-import sys
-from pathlib import Path
 import subprocess
+import sys
 import time
+import urllib.error
+import urllib.request
+from datetime import date
+from pathlib import Path
+from urllib.parse import unquote, urljoin, urlparse
 
 
 def bytes_to_human(size_bytes):
@@ -83,49 +85,56 @@ def verify_html(base_url="http://localhost:8000"):
         if response.status == 200:
             html_results['page_load'] = True
         
-        # Check 1: Null-safe documentation handling
-        if '(version.documentation && version.documentation.length > 0)' in content:
-            html_results['checks_passed'].append('Null-safe documentation check present')
+        # Check 1: Null-safe release notes handling
+        if 'Array.isArray(version.releaseNotes)' in content:
+            html_results['checks_passed'].append('Null-safe release notes lookup present')
         else:
             html_results['error_count'] += 1
-            html_results['errors'].append('Missing null-safe documentation check - unsafe .map() on documentation')
+            html_results['errors'].append('Missing null-safe release notes lookup')
+
+        # Check 2: Release notes must match both component and platform versions
+        if 'notes.platformVersion !== button.dataset.platformVersion' in content:
+            html_results['checks_passed'].append('Platform-specific release notes validation present')
+        else:
+            html_results['error_count'] += 1
+            html_results['errors'].append('Missing platform-specific release notes validation')
         
-        # Check 2: Data loading mechanism
+        # Check 3: Data loading mechanism
         if 'fetch(\'./index.json\')' in content or 'fetch("./index.json")' in content:
             html_results['checks_passed'].append('Data loading mechanism present')
         else:
             html_results['error_count'] += 1
             html_results['errors'].append('Data loading mechanism not found')
 
-        # Check 3: Homepage display settings loading
+        # Check 4: Homepage display settings loading
         if 'fetch(\'./catalog-display.json\')' in content or 'fetch("./catalog-display.json")' in content:
             html_results['checks_passed'].append('Catalog display settings loading present')
         else:
             html_results['error_count'] += 1
             html_results['errors'].append('Catalog display settings loading not found')
         
-        # Check 4: Package display logic
+        # Check 5: Package display logic
         if 'displayPackages' in content:
             html_results['checks_passed'].append('Package display logic present')
         else:
             html_results['error_count'] += 1
             html_results['errors'].append('Package display logic missing')
         
-        # Check 5: Version row generation
+        # Check 6: Version row generation
         if 'generateVersionRows' in content:
             html_results['checks_passed'].append('Version row generation present')
         else:
             html_results['error_count'] += 1
             html_results['errors'].append('Version row generation missing')
         
-        # Check 6: Table structure
+        # Check 7: Table structure
         if '<table>' in content and '<thead>' in content and '<tbody>' in content:
             html_results['checks_passed'].append('HTML table structure present')
         else:
             html_results['error_count'] += 1
             html_results['errors'].append('HTML table structure incomplete')
         
-        # Check 7: Error handling
+        # Check 8: Error handling
         if 'catch (error)' in content or 'catch(error)' in content:
             html_results['checks_passed'].append('Error handling present')
         else:
@@ -304,7 +313,147 @@ def verify_catalog(catalog_json, assets_dir, base_url="http://localhost:8000"):
     return results
 
 
-def print_results(catalog_results, html_results=None, display_results=None):
+def validate_release_notes_payload(notes, package_name, component_version, platform_version):
+    """Return schema and identity errors for a release notes document."""
+    if not isinstance(notes, dict):
+        return ['response must be a JSON object']
+
+    errors = []
+    if notes.get('package') != package_name:
+        errors.append(f'package must be {package_name}')
+    if notes.get('version') != component_version:
+        errors.append(f'version must be {component_version}')
+    if notes.get('platformVersion') != platform_version:
+        errors.append(f'platformVersion must be {platform_version}')
+
+    release_date = notes.get('releaseDate')
+    try:
+        if not isinstance(release_date, str) or date.fromisoformat(release_date).isoformat() != release_date:
+            errors.append('releaseDate must be a valid YYYY-MM-DD date')
+    except ValueError:
+        errors.append('releaseDate must be a valid YYYY-MM-DD date')
+
+    changes = notes.get('changes')
+    if not isinstance(changes, list):
+        errors.append('changes must be an array')
+    else:
+        for index, change in enumerate(changes):
+            if not isinstance(change, dict):
+                errors.append(f'changes[{index}] must be an object')
+                continue
+            if not isinstance(change.get('type'), str) or not change['type'].strip():
+                errors.append(f'changes[{index}].type must be a non-empty string')
+            if not isinstance(change.get('description'), str) or not change['description'].strip():
+                errors.append(f'changes[{index}].description must be a non-empty string')
+
+    return errors
+
+
+def verify_release_notes(catalog_json, assets_dir, base_url="http://localhost:8000"):
+    """Verify release notes links, local files, identity, and response schema."""
+    with open(catalog_json, 'r') as f:
+        data = json.load(f)
+
+    results = {
+        'total': 0,
+        'passed': 0,
+        'failed': 0,
+        'details': []
+    }
+    catalog_root = Path(assets_dir).resolve()
+
+    for package in data['packages']:
+        for version_info in package['versions']:
+            links = version_info.get('releaseNotes', [])
+            if not isinstance(links, list):
+                links = [None]
+
+            for link in links:
+                results['total'] += 1
+                platform_version = version_info['platformVersion']
+                component_version = version_info['latestVersion']
+                detail = {
+                    'package': package['package'],
+                    'platform': platform_version,
+                    'version': component_version,
+                    'url': link.get('url') if isinstance(link, dict) else None,
+                    'file_path': None,
+                    'status': 'UNKNOWN',
+                    'error': None
+                }
+
+                if not isinstance(link, dict) or not isinstance(link.get('url'), str) or not link['url'].strip():
+                    detail['status'] = 'FAILED'
+                    detail['error'] = 'releaseNotes entry must have a non-empty URL'
+                else:
+                    link_parts = urlparse(link['url'])
+                    if link_parts.scheme or link_parts.netloc:
+                        resource_path = link_parts.path
+                        if resource_path.startswith('/pega-dev-components/'):
+                            resource_path = resource_path[len('/pega-dev-components/'):]
+                        else:
+                            resource_path = resource_path.lstrip('/')
+                        resolved_url = urljoin(f"{base_url.rstrip('/')}/", resource_path)
+                    else:
+                        resolved_url = urljoin(f"{base_url.rstrip('/')}/", link['url'])
+                    parsed_url = urlparse(resolved_url)
+                    relative_path = unquote(parsed_url.path)
+                    if relative_path.startswith('/pega-dev-components/'):
+                        relative_path = relative_path[len('/pega-dev-components/'):]
+                    else:
+                        relative_path = relative_path.lstrip('/')
+
+                    file_path = (catalog_root / relative_path).resolve()
+                    detail['url'] = resolved_url
+                    detail['file_path'] = str(file_path)
+
+                    try:
+                        file_path.relative_to(catalog_root)
+                        is_inside_catalog = True
+                    except ValueError:
+                        is_inside_catalog = False
+
+                    if not is_inside_catalog:
+                        detail['status'] = 'FAILED'
+                        detail['error'] = 'Release notes URL resolves outside the catalog directory'
+                    elif not file_path.is_file():
+                        detail['status'] = 'FAILED'
+                        detail['error'] = 'Release notes file not found locally'
+                    else:
+                        try:
+                            with urllib.request.urlopen(resolved_url, timeout=10) as response:
+                                notes = json.loads(response.read().decode('utf-8'))
+                            errors = validate_release_notes_payload(
+                                notes,
+                                package['package'],
+                                component_version,
+                                platform_version
+                            )
+                            if errors:
+                                detail['status'] = 'FAILED'
+                                detail['error'] = '; '.join(errors)
+                            else:
+                                detail['status'] = 'PASSED'
+                        except (
+                            urllib.error.URLError,
+                            OSError,
+                            UnicodeDecodeError,
+                            json.JSONDecodeError,
+                            http.client.HTTPException
+                        ) as error:
+                            detail['status'] = 'FAILED'
+                            detail['error'] = f'Unable to fetch or parse release notes: {error}'
+
+                if detail['status'] == 'PASSED':
+                    results['passed'] += 1
+                else:
+                    results['failed'] += 1
+                results['details'].append(detail)
+
+    return results
+
+
+def print_results(catalog_results, html_results=None, display_results=None, release_notes_results=None):
     """Print verification results in a readable format"""
 
     print("\n" + "="*100)
@@ -339,6 +488,21 @@ def print_results(catalog_results, html_results=None, display_results=None):
         status_icon = "✓" if detail['status'] == 'PASSED' else "✗"
         size_str = bytes_to_human(detail['local_size']) if detail['local_size'] else "N/A"
         print(f"{status_icon} {detail['package']:35} v{detail['version']:10} {detail['platform']:10} {size_str:>10}")
+
+    if release_notes_results:
+        print("\n" + "="*100)
+        print("RELEASE NOTES VERIFICATION")
+        print("="*100)
+        print(f"\nTotal release notes URLs: {release_notes_results['total']}")
+        print(f"Passed: {release_notes_results['passed']} ✓")
+        print(f"Failed: {release_notes_results['failed']} ✗")
+        for detail in release_notes_results['details']:
+            status_icon = "✓" if detail['status'] == 'PASSED' else "✗"
+            print(f"{status_icon} {detail['package']} v{detail['version']} (Pega {detail['platform']})")
+            if detail['status'] != 'PASSED':
+                print(f"   URL: {detail['url']}")
+                print(f"   File: {detail['file_path']}")
+                print(f"   Error: {detail['error']}")
 
     # Print HTML verification results if available
     if html_results:
@@ -383,7 +547,8 @@ def print_results(catalog_results, html_results=None, display_results=None):
     catalog_success = catalog_results['failed'] == 0
     html_success = html_results is None or html_results['error_count'] == 0
     display_success = display_results is None or display_results['error_count'] == 0
-    return catalog_success and html_success and display_success
+    release_notes_success = release_notes_results is None or release_notes_results['failed'] == 0
+    return catalog_success and html_success and display_success and release_notes_success
 
 
 if __name__ == '__main__':
@@ -399,6 +564,9 @@ if __name__ == '__main__':
 
     # Run catalog verification
     catalog_results = verify_catalog(str(catalog_json), str(assets_dir), base_url)
+
+    # Verify per-platform release notes resources
+    release_notes_results = verify_release_notes(str(catalog_json), str(assets_dir), base_url)
     
     # Run HTML verification
     html_results = verify_html(base_url)
@@ -407,6 +575,6 @@ if __name__ == '__main__':
     display_results = verify_display_config(display_json)
     
     # Print combined results
-    success = print_results(catalog_results, html_results, display_results)
+    success = print_results(catalog_results, html_results, display_results, release_notes_results)
 
     sys.exit(0 if success else 1)

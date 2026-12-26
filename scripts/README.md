@@ -107,6 +107,18 @@ When you run a wrapper script:
 5. ✓ **Git** workflow: branch, stage, commit, push
 6. ✓ **Output** PR URL for final merge
 
+### AI Authoring Rules release notes
+
+Before running `genai_release.sh`, add a JSON file for each supported Pega Platform version at:
+
+```text
+assets/components/ai-authoring-rules/<component-version>/release-notes-<platformVersion>.json
+```
+
+Each file must identify the `package`, component `version`, exact `platformVersion`, `releaseDate` (`YYYY-MM-DD`), and a `changes` array. Each change has a non-empty `type` and `description`. Use an empty `changes` array when there are no applicable changes for a platform. Copy [`../templates/release-notes.template.json`](../templates/release-notes.template.json) as a starting point and replace its placeholders.
+
+The release script updates the existing newest-version entry for each Pega Platform version. For packages whose manifest sets `catalog.release_notes` to `true` (currently only `manifests/ai-authoring-rules.json`), it adds a `RELEASE_NOTES` link when the matching file exists; otherwise it removes any stale link and prints a warning. Other packages are left untouched and produce no release notes output. `index.json` continues to list only the newest component version per platform and does not keep release notes history. Create the files before running the release command; dry-run output reports whether each file was found.
+
 ### Post-Release Verification
 
 After the script completes, you can manually verify:
@@ -189,6 +201,7 @@ To release a new component catalog:
 | `catalog.repo_root` | Absolute path to the catalog repo root, or `{REPO_ROOT}` to use the repository containing the release scripts |
 | `catalog.index_file` | Path to index.json (relative to repo_root) |
 | `catalog.asset_path_template` | Path template for assets (use `{PACKAGE}`, `{VERSION}` placeholders) |
+| `catalog.release_notes` | Optional. Set to `true` to have the release script manage `releaseNotes` links from `release-notes-<platformVersion>.json` files. When absent or not `true`, the script does not touch `releaseNotes` and prints no release notes warnings. Currently enabled only for `ai-authoring-rules` |
 | `release.branch_template` | Git branch template (supports `{VERSION}` and optional `{TEAM_NAME}`; the latter prompts unless `TEAM_NAME` is set) |
 | `release.commit_message_template` | Commit message template (use `{WORK_ITEM}`, `{PACKAGE}`, `{VERSION}` placeholders) |
 

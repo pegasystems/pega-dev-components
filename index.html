@@ -98,6 +98,253 @@
             margin: 20px 0;
             text-align: center;
         }
+        .release-notes-button {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            font: inherit;
+            font-size: 13px;
+            font-weight: 600;
+            padding: 6px 10px;
+            color: #46617d;
+            background-color: #f1f5f9;
+            border: 1px solid #e2e8f0;
+            border-radius: 6px;
+            cursor: pointer;
+        }
+        .release-notes-button:hover {
+            color: #21659b;
+            background-color: #eaf3fb;
+            border-color: #c4dcef;
+        }
+        .release-notes-button svg {
+            width: 15px;
+            height: 15px;
+            flex-shrink: 0;
+        }
+        .release-notes-button:focus-visible, .dialog-close:focus-visible, .dialog-done:focus-visible {
+            outline: 2px solid #2980b9;
+            outline-offset: 3px;
+        }
+        #release-notes-dialog {
+            box-sizing: border-box;
+            width: min(700px, calc(100% - 32px));
+            max-height: calc(100% - 32px);
+            padding: 0;
+            border: none;
+            border-radius: 16px;
+            color: #24364b;
+            overflow: hidden;
+            box-shadow: 0 24px 80px rgba(15, 30, 50, 0.3);
+        }
+        #release-notes-dialog[open] {
+            display: flex;
+            flex-direction: column;
+        }
+        #release-notes-dialog::backdrop {
+            background-color: rgba(15, 30, 50, 0.5);
+            backdrop-filter: blur(3px);
+        }
+        body:has(#release-notes-dialog[open]) {
+            overflow: hidden;
+        }
+        .dialog-header {
+            display: flex;
+            align-items: flex-start;
+            justify-content: space-between;
+            gap: 16px;
+            padding: 26px 28px 22px;
+            background-color: #f8fafc;
+            border-bottom: 1px solid #e2e8f0;
+            flex-shrink: 0;
+        }
+        .dialog-heading {
+            min-width: 0;
+        }
+        .dialog-eyebrow {
+            margin: 0 0 8px;
+            color: #58708b;
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+        }
+        .dialog-title-row {
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        .dialog-header h2 {
+            margin: 0;
+            padding: 0;
+            border: none;
+            color: #20354d;
+            font-size: 24px;
+            line-height: 1.3;
+            overflow-wrap: anywhere;
+        }
+        .release-version {
+            padding: 3px 9px;
+            border-radius: 6px;
+            background-color: #e7eff8;
+            color: #315d8a;
+            font-size: 13px;
+            font-weight: 600;
+        }
+        #release-notes-date {
+            margin: 10px 0 0;
+            font-size: 13px;
+            color: #64748b;
+        }
+        .dialog-close {
+            display: grid;
+            place-items: center;
+            width: 32px;
+            height: 32px;
+            padding: 0;
+            color: #64748b;
+            background-color: transparent;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+        }
+        .dialog-close:hover {
+            color: #24364b;
+            background-color: #e8edf3;
+        }
+        .dialog-close svg {
+            width: 18px;
+            height: 18px;
+        }
+        #release-notes-content {
+            min-height: 0;
+            overflow-y: auto;
+            padding: 24px 28px;
+        }
+        .dialog-footer {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 16px;
+            padding: 16px 28px;
+            background-color: #f8fafc;
+            border-top: 1px solid #e2e8f0;
+            flex-shrink: 0;
+        }
+        #release-notes-summary {
+            font-size: 13px;
+            color: #64748b;
+        }
+        .dialog-done {
+            font: inherit;
+            font-size: 14px;
+            font-weight: 600;
+            padding: 8px 22px;
+            color: white;
+            background-color: #286a9f;
+            border: none;
+            border-radius: 7px;
+            cursor: pointer;
+        }
+        .dialog-done:hover {
+            background-color: #205781;
+        }
+        .release-notes-list {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+            display: grid;
+            gap: 12px;
+        }
+        .release-notes-list li {
+            display: grid;
+            grid-template-columns: 104px minmax(0, 1fr);
+            align-items: start;
+            gap: 16px;
+            padding: 16px;
+            border: 1px solid #e2e8f0;
+            border-radius: 10px;
+        }
+        .release-notes-list p {
+            margin: 0;
+            font-size: 14px;
+            white-space: pre-line;
+            overflow-wrap: anywhere;
+        }
+        .change-type {
+            justify-self: start;
+            max-width: 100%;
+            box-sizing: border-box;
+            padding: 3px 9px;
+            border-radius: 5px;
+            font-size: 11px;
+            font-weight: 600;
+            background-color: #f1f5f9;
+            color: #475569;
+            text-transform: capitalize;
+            overflow-wrap: anywhere;
+        }
+        .change-type[data-type="feature"] {
+            color: #236443;
+            background-color: #eaf6ef;
+        }
+        .change-type[data-type="improvement"] {
+            color: #315d9b;
+            background-color: #edf3fc;
+        }
+        .change-type[data-type="fix"] {
+            color: #865817;
+            background-color: #fff5e4;
+        }
+        .release-notes-status, .release-notes-empty {
+            margin: 0;
+            padding: 40px 0;
+            text-align: center;
+            color: #64748b;
+            font-size: 14px;
+        }
+        .release-notes-status::before {
+            content: "";
+            display: block;
+            width: 24px;
+            height: 24px;
+            margin: 0 auto 14px;
+            border: 2px solid #dce7f2;
+            border-top-color: #286a9f;
+            border-radius: 50%;
+            animation: release-notes-spin 0.8s linear infinite;
+        }
+        #release-notes-dialog .error-message {
+            margin: 0;
+            border: 1px solid #edbdc1;
+            border-radius: 8px;
+            text-align: left;
+            font-size: 14px;
+        }
+        @keyframes release-notes-spin {
+            to { transform: rotate(360deg); }
+        }
+        @media (prefers-reduced-motion: reduce) {
+            .release-notes-status::before {
+                animation: none;
+            }
+        }
+        @media (max-width: 540px) {
+            .dialog-header, #release-notes-content {
+                padding: 20px;
+            }
+            .dialog-footer {
+                padding: 14px 20px;
+            }
+            .dialog-header h2 {
+                font-size: 21px;
+            }
+            .release-notes-list li {
+                grid-template-columns: minmax(0, 1fr);
+                gap: 10px;
+            }
+        }
     </style>
 </head>
 <body>
@@ -108,8 +355,59 @@
         <div id="packages-container"></div>
     </div>
 
+    <dialog id="release-notes-dialog" aria-labelledby="release-notes-label release-notes-title release-notes-version release-notes-platform-version">
+        <div class="dialog-header">
+            <div class="dialog-heading">
+                <p id="release-notes-label" class="dialog-eyebrow">Release notes</p>
+                <div class="dialog-title-row">
+                    <h2 id="release-notes-title">Release notes</h2>
+                    <span id="release-notes-version" class="release-version"></span>
+                    <span id="release-notes-platform-version" class="release-version"></span>
+                </div>
+                <p id="release-notes-date" hidden></p>
+            </div>
+            <form method="dialog">
+                <button type="submit" class="dialog-close" aria-label="Close release notes" autofocus>
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                        <path d="m6 6 12 12M6 18 18 6"/>
+                    </svg>
+                </button>
+            </form>
+        </div>
+        <div id="release-notes-content" aria-live="polite" aria-busy="false"></div>
+        <div class="dialog-footer">
+            <span id="release-notes-summary">Release details</span>
+            <form method="dialog">
+                <button type="submit" class="dialog-done">Done</button>
+            </form>
+        </div>
+    </dialog>
+
     <script>
+        const CATALOG_BASE_URL = 'https://pegasystems.github.io/pega-dev-components/';
+        let releaseNotesRequest = null;
+
+        // Catalog URLs are absolute (like the binaries), but a page served from another origin
+        // (e.g. a local server) must read its own copy of the file instead of production.
+        function resolveCatalogUrl(url) {
+            const resolved = new URL(url, document.baseURI).href;
+            return resolved.startsWith(CATALOG_BASE_URL)
+                ? new URL(resolved.slice(CATALOG_BASE_URL.length), document.baseURI).href
+                : resolved;
+        }
+
         document.addEventListener('DOMContentLoaded', () => {
+            document.getElementById('packages-container').addEventListener('click', event => {
+                const button = event.target.closest('button[data-release-notes-url]');
+                if (button) {
+                    showReleaseNotes(button);
+                }
+            });
+            document.getElementById('release-notes-dialog').addEventListener('close', event => {
+                if (!event.target.open) {
+                    releaseNotesRequest?.abort();
+                }
+            });
             fetchPackages();
         });
 
@@ -182,16 +480,89 @@
                             </tr>
                         </thead>
                         <tbody>
-                            ${generateVersionRows(visibleVersions, package.package)}
+                            ${generateVersionRows(visibleVersions, package.package, formattedName)}
                         </tbody>
                     </table>
                 `;
                 
                 packagesContainer.appendChild(packageCard);
             });
+            loadReleaseNotesButtons(packagesContainer);
         }
 
-        function generateVersionRows(versions, packageName) {
+        function getReleaseNotesLink(version) {
+            return Array.isArray(version.releaseNotes)
+                ? version.releaseNotes.find(note => note && note.name === 'RELEASE_NOTES')
+                : undefined;
+        }
+
+        function generateReleaseNotesSlot(version, packageName, packageTitle) {
+            const releaseNotes = getReleaseNotesLink(version);
+            if (!releaseNotes || !releaseNotes.url) {
+                return '';
+            }
+            const slot = document.createElement('span');
+            slot.className = 'release-notes-slot';
+            slot.hidden = true;
+            slot.dataset.releaseNotesUrl = releaseNotes.url;
+            slot.dataset.package = packageName;
+            slot.dataset.version = version.latestVersion;
+            slot.dataset.platformVersion = version.platformVersion;
+            slot.dataset.packageTitle = packageTitle;
+            return slot.outerHTML;
+        }
+
+        async function loadReleaseNotesButtons(container) {
+            const slotsByUrl = new Map();
+            container.querySelectorAll('.release-notes-slot').forEach(slot => {
+                const url = slot.dataset.releaseNotesUrl;
+                if (!slotsByUrl.has(url)) {
+                    slotsByUrl.set(url, []);
+                }
+                slotsByUrl.get(url).push(slot);
+            });
+
+            await Promise.all([...slotsByUrl].map(async ([url, slots]) => {
+                try {
+                    const response = await fetch(resolveCatalogUrl(url), {
+                        method: 'HEAD',
+                        cache: 'no-cache',
+                        signal: AbortSignal.timeout(5000)
+                    });
+                    if (response.status === 404 || response.status === 410) {
+                        slots.forEach(slot => slot.remove());
+                        return;
+                    }
+                    if (!response.ok) {
+                        throw new Error(`Failed to check release notes: ${response.status} ${response.statusText}`);
+                    }
+                    if (response.headers.get('Content-Type')?.split(';')[0].trim().toLowerCase() !== 'application/json') {
+                        throw new Error('The release notes URL did not return a JSON file.');
+                    }
+
+                    slots.forEach(slot => {
+                        const button = document.createElement('button');
+                        button.type = 'button';
+                        button.className = 'release-notes-button';
+                        button.innerHTML = `
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">
+                                <path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9zM14 3v6h6M8 13h8M8 17h5"/>
+                            </svg>
+                            <span>Release notes</span>`;
+                        Object.assign(button.dataset, slot.dataset);
+                        button.setAttribute('aria-haspopup', 'dialog');
+                        button.setAttribute('aria-controls', 'release-notes-dialog');
+                        button.setAttribute('aria-label', `Release notes for ${slot.dataset.packageTitle} ${slot.dataset.version} on Pega ${slot.dataset.platformVersion}`);
+                        slot.replaceWith(button);
+                    });
+                } catch (error) {
+                    console.error(`Unable to check release notes availability at ${url}:`, error);
+                    slots.forEach(slot => slot.remove());
+                }
+            }));
+        }
+
+        function generateVersionRows(versions, packageName, packageTitle = packageName) {
             // Group consecutive versions by their binary set
             const groups = [];
             let currentGroup = null;
@@ -203,9 +574,12 @@
                     const filename = b.url.split('/').pop().split('?')[0];
                     return filename;
                 }).sort().join('|');
+                const releaseNotesUrl = getReleaseNotesLink(version)?.url || '';
                 
                 // If this version has the same binaries as the previous, group them
-                if (currentGroup && currentGroup.binarySignature === binarySignature) {
+                if (currentGroup && currentGroup.binarySignature === binarySignature &&
+                    currentGroup.releaseNotesUrl === releaseNotesUrl &&
+                    currentGroup.versions[0].latestVersion === version.latestVersion) {
                     currentGroup.versions.push(version);
                 } else {
                     // Start a new group
@@ -214,6 +588,7 @@
                     }
                     currentGroup = {
                         binarySignature,
+                        releaseNotesUrl,
                         versions: [version]
                     };
                 }
@@ -264,19 +639,13 @@
                     `<a href="${binary.url}" target="_blank">download</a>`
                 ).join('<br>');
                 
-                // Generate documentation links
-                const docLinks = (firstVersion.documentation && firstVersion.documentation.length > 0)
-                    ? firstVersion.documentation.map(doc => 
-                        `<a href="${doc.url}" target="_blank">${doc.name}</a>`
-                    ).join('<br>')
-                    : '';
-                
                 return `
                 <tr>
                     <td>${displayPlatform}</td>
                     <td>
                         ${firstVersion.latestVersion}
                         <span class="version-badge">Latest</span>
+                        ${generateReleaseNotesSlot(firstVersion, packageName, packageTitle)}
                     </td>
                     <td class="update-date">${formattedDate}</td>
                     <td>${binaryLinks}</td>
@@ -288,6 +657,106 @@
             return packageName === 'ai-authoring-rules'
                 ? platformVersion
                 : platformVersion.replace(/\.0$/, "");
+        }
+
+        async function showReleaseNotes(button) {
+            const dialog = document.getElementById('release-notes-dialog');
+            const content = document.getElementById('release-notes-content');
+            releaseNotesRequest?.abort();
+            const request = new AbortController();
+            releaseNotesRequest = request;
+
+            document.getElementById('release-notes-title').textContent = button.dataset.packageTitle;
+            document.getElementById('release-notes-version').textContent = `v${button.dataset.version}`;
+            document.getElementById('release-notes-platform-version').textContent = `Pega ${button.dataset.platformVersion}`;
+            const date = document.getElementById('release-notes-date');
+            date.hidden = true;
+            date.textContent = '';
+            const summary = document.getElementById('release-notes-summary');
+            summary.textContent = 'Release details';
+            const loading = document.createElement('p');
+            loading.className = 'release-notes-status';
+            loading.textContent = 'Loading release notes...';
+            content.replaceChildren(loading);
+            content.setAttribute('aria-busy', 'true');
+            if (!dialog.open) {
+                dialog.showModal();
+            }
+
+            try {
+                const response = await fetch(resolveCatalogUrl(button.dataset.releaseNotesUrl), { signal: request.signal });
+                if (!response.ok) {
+                    throw new Error(`Failed to fetch release notes: ${response.status} ${response.statusText}`);
+                }
+                const notes = await response.json();
+                if (request.signal.aborted) {
+                    return;
+                }
+                if (!notes ||
+                    notes.package !== button.dataset.package ||
+                    notes.version !== button.dataset.version ||
+                    notes.platformVersion !== button.dataset.platformVersion) {
+                    throw new Error('Release notes do not match the selected component, component version, and Pega Platform version.');
+                }
+                const releaseDate = new Date(notes.releaseDate);
+                if (typeof notes.releaseDate !== 'string' ||
+                    !/^\d{4}-\d{2}-\d{2}$/.test(notes.releaseDate) ||
+                    Number.isNaN(releaseDate.getTime()) ||
+                    releaseDate.toISOString().slice(0, 10) !== notes.releaseDate ||
+                    !Array.isArray(notes.changes) ||
+                    !notes.changes.every(change => change &&
+                        typeof change.type === 'string' && change.type.trim() &&
+                        typeof change.description === 'string' && change.description.trim())) {
+                    throw new Error('The release notes response has an invalid format.');
+                }
+
+                content.replaceChildren();
+                date.textContent = `Released ${releaseDate.toLocaleDateString('en-US', {
+                    year: 'numeric',
+                    month: 'long',
+                    day: 'numeric',
+                    timeZone: 'UTC'
+                })}`;
+                date.hidden = false;
+                summary.textContent = `${notes.changes.length} ${notes.changes.length === 1 ? 'change' : 'changes'} in this release`;
+
+                if (notes.changes.length === 0) {
+                    const empty = document.createElement('p');
+                    empty.className = 'release-notes-empty';
+                    empty.textContent = 'No release notes entries for this Pega Platform version.';
+                    content.appendChild(empty);
+                } else {
+                    const list = document.createElement('ul');
+                    list.className = 'release-notes-list';
+                    notes.changes.forEach(change => {
+                        const item = document.createElement('li');
+                        const type = document.createElement('span');
+                        type.className = 'change-type';
+                        type.dataset.type = change.type.trim().toLowerCase();
+                        type.textContent = change.type;
+                        const description = document.createElement('p');
+                        description.textContent = change.description;
+                        item.append(type, description);
+                        list.appendChild(item);
+                    });
+                    content.appendChild(list);
+                }
+            } catch (error) {
+                if (request.signal.aborted) {
+                    return;
+                }
+                console.error('Error loading release notes:', error);
+                const message = document.createElement('p');
+                message.className = 'error-message';
+                message.setAttribute('role', 'alert');
+                message.textContent = `Unable to load release notes: ${error.message}`;
+                content.replaceChildren(message);
+            } finally {
+                if (releaseNotesRequest === request) {
+                    content.setAttribute('aria-busy', 'false');
+                    releaseNotesRequest = null;
+                }
+            }
         }
     </script>
 </body>
