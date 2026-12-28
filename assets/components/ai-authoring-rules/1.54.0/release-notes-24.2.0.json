@@ -1,0 +1,12 @@
+{
+  "package": "ai-authoring-rules",
+  "version": "1.54.0",
+  "platformVersion": "24.2.0",
+  "releaseDate": "2026-12-24",
+  "changes": [
+    {
+      "type": "feature",
+      "description": "Documents attached to the application Rule can now be read and searched during AI-assisted authoring."
+    }
+  ]
+}

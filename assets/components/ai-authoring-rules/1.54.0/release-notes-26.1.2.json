@@ -1,0 +1,44 @@
+{
+  "package": "ai-authoring-rules",
+  "version": "1.54.0",
+  "platformVersion": "26.1.2",
+  "releaseDate": "2026-12-24",
+  "changes": [
+    {
+      "type": "feature",
+      "description": "AI Assistant has new authoring workflows for Access Control Policies and Policy Conditions, Content Security Policies, and SAML 2.0 identity mappings."
+    },
+    {
+      "type": "feature",
+      "description": "New authoring workflows cover Decision Tables, Dynamic Text, Format and Navigation Rules, and dashboards."
+    },
+    {
+      "type": "feature",
+      "description": "AI Assistant can manage Work Groups and Web Embed channels, and create and run PegaUnit test cases."
+    },
+    {
+      "type": "feature",
+      "description": "AI Assistant can help remediate integration mapping Rules, Rule overrides, and final conflicts listed in a user story."
+    },
+    {
+      "type": "feature",
+      "description": "OAuth Client Registration authoring now also supports the Authorization Code and JWT Bearer grants."
+    },
+    {
+      "type": "feature",
+      "description": "Documents attached to the application Rule can now be read and searched during AI-assisted authoring."
+    },
+    {
+      "type": "improvement",
+      "description": "Flow authoring can now add and update Assignment and Approval shapes."
+    },
+    {
+      "type": "improvement",
+      "description": "Existing Data Objects can be connected to a REST API, and JSON data transforms can be created to map their fields."
+    },
+    {
+      "type": "improvement",
+      "description": "AI Assistant can edit secondary fields and columns of Data Reference fields, add promoted filters to landing pages, change portal themes, and update Case Type preview settings."
+    }
+  ]
+}
