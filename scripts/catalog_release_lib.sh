@@ -297,6 +297,8 @@ function catalog_update_json() {
     local repo_root=$(_catalog_manifest_repo_root "$manifest_file")
     local index_file="${repo_root}/$(python3 -c "import json; print(json.load(open('$manifest_file'))['catalog']['index_file'])")"
     local package=$(python3 -c "import json; print(json.load(open('$manifest_file'))['package'])")
+    local asset_path_template=$(python3 -c "import json; print(json.load(open('$manifest_file'))['catalog']['asset_path_template'])")
+    local release_notes_enabled=$(python3 -c "import json; print('1' if json.load(open('$manifest_file'))['catalog'].get('release_notes') is True else '0')")
     
     if [ ! -f "$index_file" ]; then
         echo "ERROR: Catalog file not found: $index_file"
@@ -322,21 +324,58 @@ function catalog_update_json() {
         _dry_run_msg "  Date: $update_date"
         _dry_run_msg "  Platforms:"
         echo "$platforms" | while read -r p; do
-            [ -n "$p" ] && _dry_run_msg "    - $p"
+            if [ -n "$p" ]; then
+                _dry_run_msg "    - $p"
+                if [ "$release_notes_enabled" = "1" ]; then
+                    release_notes_dir="${asset_path_template//\{PACKAGE\}/$package}"
+                    release_notes_dir="${release_notes_dir//\{VERSION\}/$version}"
+                    release_notes_dir="${release_notes_dir%/}/"
+                    if [ -f "${repo_root}/${release_notes_dir}release-notes-${p}.json" ]; then
+                        _dry_run_msg "      Release notes file found: release-notes-${p}.json"
+                    else
+                        _dry_run_msg "      No release notes file found; releaseNotes will be removed"
+                    fi
+                fi
+            fi
         done
     else
         python3 << PYEOF
 import json
+import os
 import re
 
 # Load files
 with open('$index_file') as f:
     catalog = json.load(f)
+with open('$manifest_file') as f:
+    manifest = json.load(f)
+
+platforms = [platform for platform in """$platforms""".split('\n') if platform]
+release_notes_enabled = '$release_notes_enabled' == '1'
+catalog_base_url = 'https://pegasystems.github.io/pega-dev-components'
+
+def update_release_notes(version_entry, platform):
+    if not release_notes_enabled:
+        return
+    asset_dir = manifest['catalog']['asset_path_template']
+    asset_dir = asset_dir.replace('{PACKAGE}', pkg['package']).replace('{VERSION}', '$version').strip('/')
+    filename = f'release-notes-{platform}.json'
+    relative_path = os.path.join(asset_dir, filename)
+    file_path = os.path.join('$repo_root', relative_path)
+    if os.path.isfile(file_path):
+        release_notes_url = f'{catalog_base_url}/{relative_path.replace(os.sep, "/")}'
+        version_entry['releaseNotes'] = [{
+            'name': 'RELEASE_NOTES',
+            'url': release_notes_url
+        }]
+        print(f'  Release notes for {platform}: {release_notes_url}')
+    else:
+        version_entry.pop('releaseNotes', None)
+        print(f'WARNING: No release notes file found for {platform} at {file_path}; releaseNotes link removed')
 
 # Find the package
 pkg = next((entry for entry in catalog['packages'] if entry['package'] == '$package'), None)
 if pkg is None:
-    manifest = json.load(open('$manifest_file'))
     pkg = {
         'name': manifest['catalog'].get('package_name', manifest['app_name']),
         'package': '$package',
@@ -344,9 +383,7 @@ if pkg is None:
     }
     catalog['packages'].append(pkg)
 
-    for platform in """$platforms""".split('\n'):
-        if not platform:
-            continue
+    for platform in platforms:
         files = manifest['artifacts']['files']
         artifact = next((item['name'] for item in files if platform in item['platforms']), None)
         if artifact is None:
@@ -366,10 +403,11 @@ if pkg is None:
                 'name': 'README',
                 'url': manifest['catalog']['documentation_url']
             }]
+        update_release_notes(version_entry, platform)
         pkg['versions'].append(version_entry)
 else:
     for version_entry in pkg['versions']:
-        if version_entry['platformVersion'] not in """$platforms""".split('\n'):
+        if version_entry['platformVersion'] not in platforms:
             continue
 
         print('  Updating platform: ' + version_entry['platformVersion'])
@@ -378,6 +416,7 @@ else:
         for binary in version_entry['binaries']:
             binary['url'] = re.sub(r'/' + re.escape(pkg['package']) + r'/[^/]+/', f'/{pkg["package"]}/$version/', binary['url'])
             binary['url'] = re.sub(r'-\d+\.\d+\.\d+(-)', rf'-$version\1', binary['url'])
+        update_release_notes(version_entry, version_entry['platformVersion'])
 
 # Write updated catalog
 with open('$index_file', 'w') as f:

@@ -42,6 +42,13 @@ The [index.json](https://github.com/pegasystems/pega-dev-components/index.json) 
               "name": "doc-name",
               "url": "doc-url" // URL to access the documentation - could be from this repo or from a different domain
             }
+          ],
+          "releaseNotes": [
+            // Optional release notes resource for this component and Pega Platform version
+            {
+              "name": "RELEASE_NOTES",
+              "url": "release-notes-url" // Absolute URL of the static JSON file, like the binaries' URLs
+            }
           ]
         }
       ]
@@ -50,7 +57,64 @@ The [index.json](https://github.com/pegasystems/pega-dev-components/index.json) 
 }
 ```
 
-Each package can have multiple versions supporting different Pega Platform releases, with their respective binaries and documentation links.
+Each package can have multiple versions supporting different Pega Platform releases, with their respective binaries, documentation, and optional release notes links. Each version entry represents one Pega Platform version. Release notes belong in the separate `releaseNotes` array on that entry; `documentation` remains for general documentation resources.
+
+## Release notes
+
+AI Authoring Rules release notes are served as static JSON files keyed by both the component version and Pega Platform version:
+
+```text
+GET /pega-dev-components/assets/components/ai-authoring-rules/1.8.0/release-notes-26.1.0.json
+```
+
+The response contains `package`, `version`, `platformVersion`, `releaseDate`, and a `changes` array with a `type` and `description` for each entry. `platformVersion` must exactly match the `platformVersion` in `index.json`.
+
+For each supported Pega Platform version, save notes at:
+
+```text
+assets/components/ai-authoring-rules/<component-version>/release-notes-<platformVersion>.json
+```
+
+For example, `1.8.0` on Pega Platform `26.1.0` uses `assets/components/ai-authoring-rules/1.8.0/release-notes-26.1.0.json`. A platform with no applicable changes can use an empty `changes` array.
+
+Start from [`templates/release-notes.template.json`](templates/release-notes.template.json): copy it to the path above, then replace the `<...>` placeholders and `YYYY-MM-DD`, and remove the example changes that do not apply. The homepage styles the change types `feature`, `improvement`, and `fix`; any other non-empty `type` is shown with the default style.
+
+The current `index.json` structure is unchanged: each package lists the newest component version for each Pega Platform version. If a matching notes file exists, that version entry contains an optional `releaseNotes` array with a `RELEASE_NOTES` URL. Like the binaries, it is an absolute URL to a static file on GitHub Pages. Older notes files remain available by their URL but are not kept as history in `index.json`.
+
+```json
+{
+  "releaseNotes": [
+    {
+      "name": "RELEASE_NOTES",
+      "url": "https://pegasystems.github.io/pega-dev-components/assets/components/ai-authoring-rules/1.8.0/release-notes-26.1.0.json"
+    }
+  ]
+}
+```
+
+The homepage reads links that start with `https://pegasystems.github.io/pega-dev-components/` from the same origin it was loaded from, so the button and modal also work from a local server before the files are published. The homepage shows a release notes button in each platform row where a notes resource is configured and reachable. It checks each distinct link once per page load using an HTTP `HEAD` request. Missing files show no button; availability-check failures are logged to the browser console and also leave the button absent.
+
+The button opens a modal with the component name, component version, Pega Platform version, release date, and categorized changes. The modal rejects notes whose package, component version, or platform version do not match the selected catalog row, and loading errors appear inside the modal. Close it with the top-right close control, **Done**, or Escape.
+
+Before running `scripts/genai_release.sh`, add the release notes files for the new component version. The release script (enabled for this package by `catalog.release_notes` in its manifest) links each supported Pega Platform version to its matching file. If a file is missing, it removes any stale `releaseNotes` link for that platform and warns; it never leaves a row pointing at notes for an older component version. The catalog verifier checks that each linked file exists and matches the package, component version, Pega Platform version, and schema.
+
+### Test locally
+
+From the repository root, start a local server:
+
+```bash
+python3 -m http.server 8000 --bind 127.0.0.1
+```
+
+Open [the local catalog](http://127.0.0.1:8000/) and select **Release notes** in a Pega Platform row to try the modal. You can also open [the local 26.1.0 release notes endpoint](http://127.0.0.1:8000/assets/components/ai-authoring-rules/1.8.0/release-notes-26.1.0.json) directly, or fetch it with:
+
+```bash
+curl --fail --silent --show-error \
+  http://127.0.0.1:8000/assets/components/ai-authoring-rules/1.8.0/release-notes-26.1.0.json \
+  | python3 -m json.tool
+```
+
+The local URL omits `/pega-dev-components` because the server serves the repository root directly. The `index.json` links stay absolute (`https://pegasystems.github.io/pega-dev-components/...`); the homepage and `scripts/verify_catalog.py` map them onto the local server. A platform without a release notes file returns HTTP 404 with the server's standard error page, not a JSON error. Stop the local server with Ctrl+C.
 
 ## Homepage display settings
 

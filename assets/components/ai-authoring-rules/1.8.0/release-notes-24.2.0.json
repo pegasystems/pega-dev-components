@@ -1,0 +1,12 @@
+{
+  "package": "ai-authoring-rules",
+  "version": "1.8.0",
+  "platformVersion": "24.2.0",
+  "releaseDate": "2026-11-19",
+  "changes": [
+    {
+      "type": "improvement",
+      "description": "Added the ShowVersionBanner Dynamic System Setting. Set it to false to prevent AI Assistant from checking for updates at startup, supporting environments that restrict outbound requests."
+    }
+  ]
+}

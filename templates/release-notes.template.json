@@ -1,0 +1,20 @@
+{
+  "package": "ai-authoring-rules",
+  "version": "<component-version>",
+  "platformVersion": "<platformVersion>",
+  "releaseDate": "YYYY-MM-DD",
+  "changes": [
+    {
+      "type": "feature",
+      "description": "<What is new, written for the user.>"
+    },
+    {
+      "type": "improvement",
+      "description": "<What works better than before.>"
+    },
+    {
+      "type": "fix",
+      "description": "<What was broken and is now fixed.>"
+    }
+  ]
+}

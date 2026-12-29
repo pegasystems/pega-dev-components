@@ -9,6 +9,7 @@ This repository hosts the Pega Dev Components catalog on GitHub Pages.
 | Component | Package | Script |
 |-----------|---------|--------|
 | Blueprint | `platform-blueprint-component` | `./scripts/blueprint_release.sh` |
+| AI Authoring Rules | `ai-authoring-rules` | `./scripts/genai_release.sh` |
 | CDH | `cdh-blueprint-component` | `./scripts/cdh_release.sh` |
 
 ### Prerequisites
@@ -34,6 +35,8 @@ export artifactory_key="your-artifactory-token"
 | `--no-commit` | Stage changes locally, push manually later |
 
 ### Recommended Workflow
+
+For an AI Authoring Rules release, create `assets/components/ai-authoring-rules/<version>/release-notes-<platformVersion>.json` for each Pega Platform version before running the release script. Include `package`, `version`, exact `platformVersion`, `releaseDate`, and `changes`. The release script adds links for files it finds and removes stale links when a file is missing; review its warnings before continuing.
 
 1. **Dry-run first:**
    ```bash

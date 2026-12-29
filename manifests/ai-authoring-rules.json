@@ -53,7 +53,8 @@
   "catalog": {
     "repo_root": "{REPO_ROOT}",
     "index_file": "index.json",
-    "asset_path_template": "assets/components/{PACKAGE}/{VERSION}/"
+    "asset_path_template": "assets/components/{PACKAGE}/{VERSION}/",
+    "release_notes": true
   },
   "release": {
     "branch_template": "team/{TEAM_NAME}/{VERSION}/release",
